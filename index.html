@@ -1,0 +1,245 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title></title>
+    <meta name="description" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="" />
+    <script
+      src="https://code.jquery.com/jquery-4.0.0.min.js"
+      integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao="
+      crossorigin="anonymous"
+    ></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+
+  <body>
+    <main class="container-fluid">
+      <div class="card my-5" style="height: 75vh">
+        <div class="card-body shadow">
+          <h1 class="text-primary">Calculadora Simples</h1>
+          <hr />
+          <div class="border rounded m-5 p-5">
+            <div class="container">
+              <!-- [     ] -->
+              <!-- 7 8 9 + -->
+              <!-- 4 5 6 - -->
+              <!-- 1 2 3 x -->
+              <!-- 0 0 . / -->
+              <div class="row">
+                <div class="col bg-secondary">
+                  <input
+                    type="text"
+                    id="screen"
+                    value="0"
+                    class="form-control bg-secondary text-end border-0 text-white fs-2"
+                    readonly
+                  />
+                  <input type="hidden" id="memory" value="0" />
+                  <input type="hidden" id="comma-memory" value="false" />
+                  <input type="hidden" id="operation-memory" value="false" />
+                  <input type="hidden" id="mode" value="input-data" />
+                </div>
+              </div>
+              <div class="row text-center">
+                <div
+                  name="number-input"
+                  class="col-3 btn btn-primary rounded-0"
+                >
+                  7
+                </div>
+                <div
+                  name="number-input"
+                  class="col-3 btn btn-primary rounded-0"
+                >
+                  8
+                </div>
+                <div
+                  name="number-input"
+                  class="col-3 btn btn-primary rounded-0"
+                >
+                  9
+                </div>
+                <div name="operation" class="col-3 btn btn-primary rounded-0">
+                  +
+                </div>
+              </div>
+              <div class="row text-center">
+                <div
+                  name="number-input"
+                  class="col-3 btn btn-primary rounded-0"
+                >
+                  4
+                </div>
+                <div
+                  name="number-input"
+                  class="col-3 btn btn-primary rounded-0"
+                >
+                  5
+                </div>
+                <div
+                  name="number-input"
+                  class="col-3 btn btn-primary rounded-0"
+                >
+                  6
+                </div>
+                <div name="operation" class="col-3 btn btn-primary rounded-0">
+                  -
+                </div>
+              </div>
+              <div class="row text-center">
+                <div
+                  name="number-input"
+                  class="col-3 btn btn-primary rounded-0"
+                >
+                  1
+                </div>
+                <div
+                  name="number-input"
+                  class="col-3 btn btn-primary rounded-0"
+                >
+                  2
+                </div>
+                <div
+                  name="number-input"
+                  class="col-3 btn btn-primary rounded-0"
+                >
+                  3
+                </div>
+                <div name="operation" class="col-3 btn btn-primary rounded-0">
+                  x
+                </div>
+              </div>
+              <div class="row text-center">
+                <div
+                  name="number-input"
+                  class="col-3 btn btn-primary rounded-0"
+                >
+                  0
+                </div>
+                <div name="clear-btn" class="col-3 btn btn-primary rounded-0">
+                  Clear
+                </div>
+                <div name="comma-btn" class="col-3 btn btn-primary rounded-0">
+                  ,
+                </div>
+                <div name="operation" class="col-3 btn btn-primary rounded-0">
+                  /
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+
+  <script>
+    $(function () {
+      // Variáveis globais (facilitar acesso nas funções)
+      // Essas variáveis só são acessíveis no contexto interno dessa function
+      const $screen = $("#screen");
+      const $memory = $("#memory");
+      const $commaMemory = $("#comma-memory");
+      const $operationMemory = $("#operation-memory");
+      const $calculatorMode = $("#mode");
+
+      const $numberInputs = $("[name=number-input]");
+      const $clearBtn = $("[name=clear-btn]");
+      const $commaBtn = $("[name=comma-btn]");
+      const $operationBtns = $("[name=operation]");
+
+      // Definição das funções de comportamento da calculadora
+      function clearCalculator() {
+        $screen.val(0);
+        $memory.val(0);
+        $operationMemory.val(false);
+        $commaMemory.val(false);
+      }
+
+      function clearScreen() {
+        $screen.val(0);
+        $commaMemory.val(false);
+      }
+
+      function numberClick(val) {
+        $calculatorMode.val("input-data");
+        // Lê screen
+        let screenVal = $screen.val() == 0 ? "" : $screen.val();
+        // Acrescenta número à direita
+        const newVal = `${screenVal}${val}`;
+        // Atualiza screen
+        $screen.val(newVal);
+      }
+
+      function commaClick() {
+        if ($commaMemory.val() == "false") {
+          $commaMemory.val(true);
+          numberClick(".");
+        } else {
+          return;
+        }
+      }
+
+      function operate(operation) {
+        if ($calculatorMode.val() == "input-data") {
+          if ($operationMemory.val() != "false") {
+            // Soma
+            if ($operationMemory.val() == "+") {
+              // Realiza a operação
+              const result =
+                parseFloat($screen.val()) + parseFloat($memory.val());
+              // Limpar a screen e substitui pelo resultado na memória, usando um placeholder
+              $screen.val("");
+              $screen.attr("placeholder", result);
+              // Limpar a commaMemory
+              $commaMemory.val(false);
+              // Salvar resultado na memória
+              $memory.val(result);
+            }
+
+            // Subtração: TO-DO
+            // Multiplicação: TO-DO
+            // Divisão: TO-DO
+
+            $operationMemory.val(operation);
+          } else {
+            // Se a memória estiver vazia...
+            //  Salva screen na memória
+            $memory.val($screen.val());
+            //  Salva operação na memória
+            $operationMemory.val(operation);
+            //  Limpa screen
+            clearScreen();
+          }
+          $calculatorMode.val("operate");
+        }
+      }
+
+      // Eventos
+      $numberInputs.on("click", function () {
+        numberClick($(this).text());
+      });
+
+      $clearBtn.on("click", () => clearCalculator());
+
+      $commaBtn.on("click", () => commaClick());
+
+      $operationBtns.on("click", function () {
+        operate($(this).text());
+      });
+    });
+  </script>
+</html>
